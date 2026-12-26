@@ -51,5 +51,8 @@ async function sendMail(app, to, subject, content) {
     headers: { Authorization: "Bearer " + access_token, "Content-Type": "application/json" },
     body: JSON.stringify({ message: { subject, body: { contentType: "Text", content }, toRecipients: [{ emailAddress: { address: to } }] } })
   });
-  if (!sent.ok) throw new Error("Microsoft send " + sent.status);
+  if (!sent.ok) {
+    const { error } = await sent.json().catch(() => ({}));
+    throw new Error(`Microsoft send ${sent.status} ${error?.code || ""}: ${error?.message || ""}`);
+  }
 }
