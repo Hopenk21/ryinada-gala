@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RYINADA Black Tie Gala Dinner - Application</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <div class="invite">
+    <header>
+      <p class="host">RYINADA presents</p>
+      <h1>Black Tie Gala Dinner</h1>
+      <p class="lead">A red carpet evening for young professionals, entrepreneurs and graduates.</p>
+    </header>
+    <a class="jump" href="#apply">Apply to attend</a>
+    <dl class="event">
+      <div><dt>Date</dt><dd>Tuesday, 28 December 2027</dd></div>
+      <div><dt>Time</dt><dd>18h00 for 18h30</dd></div>
+      <div><dt>Venue</dt><dd>Ramotshinyadi Hall, Ward 3, Greater Tzaneen</dd></div>
+      <div><dt>Dress code</dt><dd>Black tie</dd></div>
+    </dl>
+    <img src="poster.jpg" width="714" height="1280" alt="RYINADA Red Carpet and Black Tie Gala Dinner poster. Attendance by invitation only.">
+    <p class="foot">Let’s build a stronger, more connected Ward 3 community together.</p>
+  </div>
+  <section class="sheet" id="apply">
+
+    <form id="form">
+      <h2>Apply to attend</h2>
+      <p class="note">Attendance is by invitation only, so applying does not guarantee a seat. Please fill in every field.</p>
+      <fieldset class="grid"><legend>About you</legend>
+        <label>Name<input name="first_name" required maxlength="60" autocomplete="given-name"></label>
+        <label>Surname<input name="surname" required maxlength="60" autocomplete="family-name"></label>
+        <label>Gender<select name="gender" required></select></label>
+        <label>Age bracket<select name="age_bracket" required></select></label>
+        </fieldset>
+      <fieldset class="grid"><legend>Study and work</legend>
+        <label class="full">Highest qualification<select name="qualification" required></select></label>
+        <label class="full">Tertiary institution<select name="institution" required></select></label>
+        <label class="full" id="otherWrap" hidden>Name of your institution<input name="institution_other" maxlength="100"></label>
+        <label class="full">Employment status<select name="employment" required></select></label>
+        <label class="full">Industry you work in, or want to work in<select name="industry" required></select></label>
+      </fieldset>
+      <fieldset class="grid"><legend>How we reach you</legend>
+        <label>WhatsApp number<input name="whatsapp" type="tel" required maxlength="16" placeholder="082 123 4567" autocomplete="tel"></label>
+        <label>Email address<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        </fieldset>
+      <label class="consent"><input type="checkbox" name="consent" required><span>I consent to RYINADA using my information to manage this event and contact me about it.</span></label>
+      <p><small>Privacy (POPIA): only authorised RYINADA organisers can see your details. Our email provider receives your name and email address to send your confirmation. They are not sold, and are deleted within 3 months after the event. To see, correct or delete your information, contact the RYINADA organisers.</small></p>
+      <button type="submit">Submit application</button>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+    <div id="done" class="done" hidden role="status"><b>&#10003;</b><h2>Application submitted</h2><p id="refLine">Your reference number is <strong id="ref"></strong>. Keep it safe; we’ll also email it to you.</p><p>This is not an admission ticket. Formal invitations will follow.</p></div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="options.js"></script>
+<script src="apply.js"></script>
+</body>
+</html>

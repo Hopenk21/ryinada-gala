@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>RYINADA Gala - Organiser analytics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <form id="login" class="card login">
+    <h2>Organiser sign in</h2>
+    <label>Email<input name="email" type="email" required autocomplete="username"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <button type="submit">Sign in</button>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+  <form id="newpw" class="card login" hidden>
+    <h2>Set your password</h2>
+    <p>Replace your temporary password to continue.</p>
+    <label>New password (at least 10 characters)<input name="password" type="password" required minlength="10" autocomplete="new-password"></label>
+    <label>Type it again<input name="again" type="password" required minlength="10" autocomplete="new-password"></label>
+    <button type="submit">Save password</button>
+    <p class="msg" id="pmsg" role="alert"></p>
+  </form>
+  <section id="dash" hidden>
+    <div class="bar">
+      <h1>Gala applications</h1>
+      <button id="xlsx">Export to Excel</button>
+      <button id="csv" class="ghost">Export CSV</button>
+      <button id="refresh" class="ghost">Refresh</button>
+      <button id="logout" class="ghost">Sign out</button>
+    </div>
+    <p class="msg" id="dmsg" role="alert"></p>
+    <div class="stats" id="stats"></div>
+    <div class="charts" id="charts"></div>
+    <div class="card">
+      <h3>Applicants</h3>
+      <input id="search" placeholder="Search name, email, number, institution…" aria-label="Search applicants">
+      <div class="scroll"><table id="table"></table></div>
+    </div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="export.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
