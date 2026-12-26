@@ -14,6 +14,15 @@ The form is at `/`, analytics at `/admin.html`.
 
 **Already live?** Run `supabase/schema.sql` again first (it adds the industry field), then redeploy the site straight after.
 
+## Confirmation emails
+1. Supabase > SQL Editor: paste all of `supabase/confirmation.sql`, Run.
+2. Vercel > project > Settings > Environment Variables (Production):
+   `SUPABASE_SERVICE_ROLE_KEY`, `SMTP_HOST`, `SMTP_PORT` (465 or 587), `SMTP_USER` (the mailbox address), `SMTP_PASS`.
+3. Redeploy. These values are secrets: never put them in a file here.
+
+Do not add a `brevo_api_key` in Supabase Vault, or applicants could get two emails.
+If you run `schema.sql` again, run `confirmation.sql` straight after it.
+
 ## Test before sharing
 - Submit one test application and see "Application submitted".
 - Sign in at `/admin.html`, check it appears, export to Excel, then delete it.
@@ -21,7 +30,7 @@ The form is at `/`, analytics at `/admin.html`.
 ## Security
 - The public can only submit. Reading and deleting need an organiser account (enforced by the database, not just the page).
 - Server-side validation, duplicate protection, rate limit, bot trap, security headers, 15-minute idle sign-out.
-- Never put the `service_role` / secret key in any file here.
+- Never put the `service_role` / secret key in any file here (Vercel environment variables only).
 - Turn on two-factor authentication for your Supabase and Vercel accounts.
 - Not included: CAPTCHA. Add one if you see spam.
 

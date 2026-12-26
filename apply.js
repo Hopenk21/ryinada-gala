@@ -42,8 +42,22 @@ form.addEventListener("submit", async e => {
     document.getElementById("refLine").hidden = !ref;
     form.hidden = true;
     document.getElementById("done").hidden = false;
+    if (ref) sendConfirmation(ref, d.email);
   } catch (err) {
     msg.textContent = err.message && err.name !== "TypeError" ? err.message : "Could not submit. Check your connection and try again.";
     button.disabled = false;
   }
 });
+
+async function sendConfirmation(ref, email) {
+  const note = document.getElementById("mailNote");
+  note.textContent = "Sending your confirmation email…";
+  let emailed = false;
+  try {
+    const res = await fetch("/api/confirm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref, email }) });
+    emailed = (await res.json()).emailed === true;
+  } catch {}
+  note.textContent = emailed
+    ? "An email has been sent to " + email + ". If you can’t see it, check your spam folder."
+    : "We couldn’t confirm that an email was sent, so please save your reference number now.";
+}
