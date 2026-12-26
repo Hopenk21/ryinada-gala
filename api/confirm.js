@@ -1,6 +1,8 @@
 "use strict";
 // Sends one confirmation email per application, only to the address stored in the database.
 const SUPABASE_URL = "https://jowblvxsknbfpldzzxxt.supabase.co";
+// Publishable key: the same public one as in config.js.
+const SUPABASE_KEY = "sb_publishable_KNrXRkQRjt8Rd8XhvAoLrw_Cy5mJ6PD";
 
 module.exports = async (req, res) => {
   const reply = (status, emailed) => res.status(status).json({ emailed });
@@ -9,33 +11,26 @@ module.exports = async (req, res) => {
   const { ref, email } = req.body || {};
   if (typeof ref !== "string" || typeof email !== "string" || !/^[A-Za-z0-9-]{4,40}$/.test(ref) || email.length > 120) return reply(400, false);
 
-  const { SUPABASE_SERVICE_ROLE_KEY: key, MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, MAIL_FROM } = process.env;
-  if (!key || !MS_TENANT_ID || !MS_CLIENT_ID || !MS_CLIENT_SECRET || !MAIL_FROM) return reply(503, false);
-
-  const update = (query, body) => fetch(`${SUPABASE_URL}/rest/v1/applications?${query}`, {
-    method: "PATCH",
-    headers: { apikey: key, ...(key.startsWith("eyJ") ? { Authorization: "Bearer " + key } : {}), "Content-Type": "application/json", Prefer: "return=representation" },
-    body: JSON.stringify(body)
-  });
-  const match = `ref=eq.${encodeURIComponent(ref)}&email=eq.${encodeURIComponent(email.trim().toLowerCase())}`;
+  const { MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, MAIL_FROM } = process.env;
+  if (!MS_TENANT_ID || !MS_CLIENT_ID || !MS_CLIENT_SECRET || !MAIL_FROM) return reply(503, false);
 
   try {
-    // Claim the row first, so the same application can never be emailed twice.
-    const claim = await update(`${match}&confirmation_sent_at=is.null&select=ref,email,first_name`, { confirmation_sent_at: new Date().toISOString() });
+    // The database hands out each application once, so it can never be emailed twice.
+    const claim = await fetch(`${SUPABASE_URL}/rest/v1/rpc/claim_confirmation`, {
+      method: "POST", signal: AbortSignal.timeout(8000),
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_ref: ref, p_email: email })
+    });
     if (!claim.ok) throw new Error("database " + claim.status);
-    const [row] = await claim.json();
-    if (!row) return reply(200, false);
+    const firstName = await claim.json();
+    if (firstName === null) return reply(200, false);
+    const to = email.trim().toLowerCase();
 
-    try {
-      // The name is typed by the public, so leave it out if it is anything but a name.
-      const name = /^[\p{L}\p{M} '’-]{1,60}$/u.test(row.first_name) ? " " + row.first_name : "";
-      await sendMail({ tenant: MS_TENANT_ID, id: MS_CLIENT_ID, secret: MS_CLIENT_SECRET, from: MAIL_FROM }, row.email,
-        `Your RYINADA Gala application: ${row.ref}`,
-        `Hello${name},\n\nThank you for applying to attend the RYINADA Black Tie Gala Dinner on Tuesday, 28 December 2027.\n\nYour reference number is ${row.ref}. Please keep it safe.\n\nThis is not an admission ticket. Attendance is by invitation only, and formal invitations will follow.\n\nRYINADA`);
-    } catch (err) {
-      await update(match, { confirmation_sent_at: null });
-      throw err;
-    }
+    // The name is typed by the public, so leave it out if it is anything but a name.
+    const name = /^[\p{L}\p{M} '’-]{1,60}$/u.test(firstName) ? " " + firstName : "";
+    await sendMail({ tenant: MS_TENANT_ID, id: MS_CLIENT_ID, secret: MS_CLIENT_SECRET, from: MAIL_FROM }, to,
+      `Your RYINADA Gala application: ${ref}`,
+      `Hello${name},\n\nThank you for applying to attend the RYINADA Black Tie Gala Dinner on Tuesday, 28 December 2027.\n\nYour reference number is ${ref}. Please keep it safe.\n\nThis is not an admission ticket. Attendance is by invitation only, and formal invitations will follow.\n\nRYINADA`);
     return reply(200, true);
   } catch (err) {
     console.error("confirmation failed:", err.code || err.message);
