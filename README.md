@@ -16,9 +16,14 @@ The form is at `/`, analytics at `/admin.html`.
 
 ## Confirmation emails
 1. Database: `supabase/confirmation.sql` is already applied to the live project.
-2. Vercel > project > Settings > Environment Variables (Production):
-   `SUPABASE_SERVICE_ROLE_KEY`, `SMTP_HOST`, `SMTP_PORT` (465 or 587), `SMTP_USER` (the mailbox address), `SMTP_PASS`.
-3. Redeploy. These values are secrets: never put them in a file here.
+2. Microsoft Entra admin center > App registrations > New registration. Add the Microsoft Graph
+   **application** permission `Mail.Send`, grant admin consent, and create a client secret (note its expiry date).
+3. Vercel > project > Settings > Environment Variables (Production): `SUPABASE_SERVICE_ROLE_KEY`,
+   `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MAIL_FROM` (the sending mailbox).
+4. Redeploy. These values are secrets: never put them in a file here.
+
+`Mail.Send` as an application permission can send from any mailbox in the organisation.
+Restrict it to the sending mailbox in Exchange Online if others use the tenant.
 
 Do not add a `brevo_api_key` in Supabase Vault, or applicants could get two emails.
 

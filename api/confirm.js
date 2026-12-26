@@ -1,6 +1,5 @@
 "use strict";
 // Sends one confirmation email per application, only to the address stored in the database.
-const nodemailer = require("nodemailer");
 const SUPABASE_URL = "https://jowblvxsknbfpldzzxxt.supabase.co";
 
 module.exports = async (req, res) => {
@@ -10,8 +9,8 @@ module.exports = async (req, res) => {
   const { ref, email } = req.body || {};
   if (typeof ref !== "string" || typeof email !== "string" || !/^[A-Za-z0-9-]{4,40}$/.test(ref) || email.length > 120) return reply(400, false);
 
-  const { SUPABASE_SERVICE_ROLE_KEY: key, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  if (!key || !SMTP_HOST || !SMTP_USER || !SMTP_PASS) return reply(503, false);
+  const { SUPABASE_SERVICE_ROLE_KEY: key, MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, MAIL_FROM } = process.env;
+  if (!key || !MS_TENANT_ID || !MS_CLIENT_ID || !MS_CLIENT_SECRET || !MAIL_FROM) return reply(503, false);
 
   const update = (query, body) => fetch(`${SUPABASE_URL}/rest/v1/applications?${query}`, {
     method: "PATCH",
@@ -28,20 +27,11 @@ module.exports = async (req, res) => {
     if (!row) return reply(200, false);
 
     try {
-      const port = Number(SMTP_PORT) || 465;
-      const transport = nodemailer.createTransport({
-        host: SMTP_HOST, port, secure: port === 465, requireTLS: port !== 465,
-        auth: { user: SMTP_USER, pass: SMTP_PASS },
-        connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 8000
-      });
       // The name is typed by the public, so leave it out if it is anything but a name.
       const name = /^[\p{L}\p{M} '’-]{1,60}$/u.test(row.first_name) ? " " + row.first_name : "";
-      await transport.sendMail({
-        from: { name: "RYINADA", address: SMTP_USER },
-        to: row.email,
-        subject: `Your RYINADA Gala application: ${row.ref}`,
-        text: `Hello${name},\n\nThank you for applying to attend the RYINADA Black Tie Gala Dinner.\n\nYour reference number is ${row.ref}. Please keep it safe.\n\nThis is not an admission ticket. Formal invitations will follow.\n\nRYINADA`
-      });
+      await sendMail({ tenant: MS_TENANT_ID, id: MS_CLIENT_ID, secret: MS_CLIENT_SECRET, from: MAIL_FROM }, row.email,
+        `Your RYINADA Gala application: ${row.ref}`,
+        `Hello${name},\n\nThank you for applying to attend the RYINADA Black Tie Gala Dinner on Tuesday, 28 December 2027.\n\nYour reference number is ${row.ref}. Please keep it safe.\n\nThis is not an admission ticket. Attendance is by invitation only, and formal invitations will follow.\n\nRYINADA`);
     } catch (err) {
       await update(match, { confirmation_sent_at: null });
       throw err;
@@ -52,3 +42,19 @@ module.exports = async (req, res) => {
     return reply(502, false);
   }
 };
+
+// Microsoft 365 (Graph API): signs in as the registered app, then sends from the MAIL_FROM mailbox.
+async function sendMail(app, to, subject, content) {
+  const auth = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(app.tenant)}/oauth2/v2.0/token`, {
+    method: "POST", signal: AbortSignal.timeout(8000),
+    body: new URLSearchParams({ grant_type: "client_credentials", client_id: app.id, client_secret: app.secret, scope: "https://graph.microsoft.com/.default" })
+  });
+  if (!auth.ok) throw new Error("Microsoft sign-in " + auth.status);
+  const { access_token } = await auth.json();
+  const sent = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(app.from)}/sendMail`, {
+    method: "POST", signal: AbortSignal.timeout(8000),
+    headers: { Authorization: "Bearer " + access_token, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: { subject, body: { contentType: "Text", content }, toRecipients: [{ emailAddress: { address: to } }] } })
+  });
+  if (!sent.ok) throw new Error("Microsoft send " + sent.status);
+}
