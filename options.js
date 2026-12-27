@@ -1,7 +1,7 @@
 // Gender, qualification, employment, industry and age lists are also checked in supabase/schema.sql.
 // If you change them here, change them there too.
 window.OPTIONS = {
-  gender: ["Female","Male","Non-binary","Prefer not to say"],
+  gender: ["Female","Male"],
   age_bracket: ["18-24","25-29","30-35","36-45","46-59","60+"],
   qualification: ["Below Matric","Matric / NSC","Higher Certificate","TVET / N Certificate","Diploma","Advanced Diploma","Bachelor's Degree","Honours / Postgraduate Diploma","Master's Degree","Doctorate (PhD)"],
   employment: ["Unemployed","Employed","Self-employed","Retired"],
