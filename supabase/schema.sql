@@ -4,7 +4,7 @@ create table if not exists public.applications (
   created_at    timestamptz not null default now(),
   first_name    text not null check (char_length(first_name) between 1 and 60),
   surname       text not null check (char_length(surname) between 1 and 60),
-  gender        text not null check (gender in ('Female','Male','Non-binary','Prefer not to say')),
+  gender        text not null check (gender in ('Female','Male','Other')),
   age_bracket   text not null check (age_bracket in ('18-24','25-29','30-35','36-45','46-59','60+')),
   qualification text not null check (qualification in ('Below Matric','Matric / NSC','Higher Certificate','TVET / N Certificate','Diploma','Advanced Diploma','Bachelor''s Degree','Honours / Postgraduate Diploma','Master''s Degree','Doctorate (PhD)')),
   institution   text not null check (char_length(institution) between 1 and 100),
