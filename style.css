@@ -78,3 +78,7 @@ legend{width:100%;padding:0 0 8px;margin-bottom:16px;border-bottom:1px solid var
   .foot{order:6;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.sheet .privacy{margin:14px 0}
+.privacy p{margin:0 0 8px}
+.privacy a{color:inherit;overflow-wrap:anywhere}
