@@ -10,6 +10,13 @@ form.elements.institution.addEventListener("change", e => {
   document.getElementById("otherWrap").hidden = !other;
   form.elements.institution_other.required = other;
 });
+form.elements.industry.addEventListener("change", e => {
+  const list = SPECIALISATIONS[e.target.value], sel = form.elements.specialisation;
+  sel.length = 0;
+  if (list) [["Select…", ""], ...list.map(v => [v, v]), ["Other", "Other"]].forEach(([t, v]) => sel.add(new Option(t, v)));
+  sel.required = !!list;
+  document.getElementById("specWrap").hidden = !list;
+});
 form.addEventListener("submit", async e => {
   e.preventDefault();
   msg.textContent = "";
@@ -29,7 +36,7 @@ form.addEventListener("submit", async e => {
         p_first_name: d.first_name, p_surname: d.surname, p_gender: d.gender,
         p_age_bracket: d.age_bracket, p_qualification: d.qualification,
         p_institution: other ? d.institution_other : d.institution,
-        p_employment: d.employment, p_industry: d.industry, p_whatsapp: phone, p_email: d.email,
+        p_employment: d.employment, p_industry: d.industry, p_specialisation: d.specialisation || "", p_whatsapp: phone, p_email: d.email,
         p_consent: d.consent === "on", p_website: d.website
       })
     });

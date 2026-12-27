@@ -11,3 +11,27 @@ window.OPTIONS = {
     "Capricorn TVET College","Lephalale TVET College","Letaba TVET College","Mopani South East TVET College","Sekhukhune TVET College","Vhembe TVET College","Waterberg TVET College",
     "Other"]
 };
+
+// Areas within each industry. "Other" is added to every list.
+window.SPECIALISATIONS = {
+  "Agriculture and agro-processing": ["Crop farming","Livestock farming","Horticulture and forestry","Food processing","Agricultural science and extension"],
+  "Arts, media and entertainment": ["Music and performing arts","Visual arts and design","Film, TV and radio","Journalism and publishing","Digital content and social media","Events and entertainment"],
+  "Construction and property": ["Building and contracting","Architecture","Quantity surveying","Town planning","Property and real estate","Artisan trades"],
+  "Education and training": ["Early childhood development","Primary school","High school","TVET and university","Skills training and facilitation","Education administration"],
+  "Energy and utilities": ["Electricity","Renewable energy","Water and sanitation","Oil and gas","Waste management"],
+  "Engineering": ["Civil","Electrical","Mechanical","Chemical","Industrial","Mining","Electronic and computer","Metallurgical","Agricultural","Environmental"],
+  "Financial services and accounting": ["Accounting","Auditing","Banking","Insurance","Investments","Bookkeeping and payroll"],
+  "Government and public service": ["National government","Provincial government","Public administration","Police, defence and emergency services","State-owned entities"],
+  "Health and social services": ["Medicine","Nursing","Pharmacy","Allied health","Emergency medical care","Environmental health","Social work","Psychology and counselling"],
+  "Information technology": ["Software development","Networking and infrastructure","Cybersecurity","Data and analytics","IT support","Web and UX design"],
+  "Legal": ["Attorney","Advocate","Candidate legal practitioner","Paralegal","Corporate legal and compliance"],
+  "Legislature": ["National Assembly","National Council of Provinces","Provincial Legislature","Legislature administration and support","Committee research and support"],
+  "Local government": ["District municipality","Local municipality","Metropolitan municipality","Ward committee","Traditional authority"],
+  "Manufacturing": ["Food and beverages","Automotive","Textiles and clothing","Chemicals and plastics","Metals and machinery","Electronics"],
+  "Mining": ["Mine operations","Geology","Surveying","Metallurgy and processing","Health, safety and environment"],
+  "Non-profit and community work": ["Youth development","Community development","NGO administration","Faith-based organisation","Charity and fundraising"],
+  "Parliamentarian": ["Member of the National Assembly","Member of the National Council of Provinces","Member of a Provincial Legislature"],
+  "Retail and wholesale": ["Sales","Store management","Merchandising","Buying and procurement","Informal trading"],
+  "Tourism and hospitality": ["Accommodation","Food and catering","Travel and tour guiding","Events","Conservation and attractions"],
+  "Transport and logistics": ["Road transport","Rail","Aviation","Maritime","Warehousing","Supply chain management"]
+};

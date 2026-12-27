@@ -1,7 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const COLS = [["ref","Reference",14],["created_at","Submitted",18],["first_name","Name",16],["surname","Surname",16],["gender","Gender",16],["age_bracket","Age bracket",12],["qualification","Highest qualification",30],["institution","Tertiary institution",38],["employment","Employment",15],["industry","Industry",32],["whatsapp","WhatsApp",15],["email","Email",32]];
-const CHARTS = [["gender","Gender"],["age_bracket","Age bracket"],["employment","Employment"],["industry","Industry"],["qualification","Highest qualification"],["institution","Tertiary institution"]];
+const COLS = [["ref","Reference",14],["created_at","Submitted",18],["first_name","Name",16],["surname","Surname",16],["gender","Gender",16],["age_bracket","Age bracket",12],["qualification","Highest qualification",30],["institution","Tertiary institution",38],["employment","Employment",15],["industry","Industry",32],["specialisation","Field within industry",34],["whatsapp","WhatsApp",15],["email","Email",32]];
+const CHARTS = [["gender","Gender"],["age_bracket","Age bracket"],["employment","Employment"],["industry","Industry"],["specialisation","Field within industry"],["qualification","Highest qualification"],["institution","Tertiary institution"]];
 let token = null, rows = [], idle;
 
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
