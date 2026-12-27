@@ -34,11 +34,11 @@ module.exports = async (req, res) => {
         "Thank you for submitting your application to attend the RYINADA Black Tie Gala Dinner, scheduled to take place on Tuesday, 28 December 2027.",
         `We are pleased to acknowledge receipt of your application, which is now pending selection review (Application reference: ${ref}).`,
         "Please be advised that attendance is subject to venue capacity and the outcome of the selection process. All applications will be reviewed by the designated selection panel, and successful applicants will be notified via email.",
-        "Important notice: This acknowledgement confirms receipt of your application only and does not constitute an admission ticket or guarantee of attendance.",
+        '<strong style="color:#c00000">Important notice:</strong> This acknowledgement confirms receipt of your application only and does not constitute an admission ticket or guarantee of attendance.',
         "Should you require any further information or assistance, please contact the organising team at galadinner@ryinadarural.co.za, quoting your application reference number.",
         "Thank you for your interest in the RYINADA Black Tie Gala Dinner. We appreciate your application and look forward to communicating the outcome of the selection process.",
         "Yours sincerely,\nThe Gala Dinner Organising Committee, RYINADA"
-      ].join("\n\n"));
+      ].map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`).join(""));
     return reply(200, true);
   } catch (err) {
     console.error("confirmation failed:", err.code || err.message);
@@ -57,7 +57,7 @@ async function sendMail(app, to, subject, content) {
   const sent = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(app.from)}/sendMail`, {
     method: "POST", signal: AbortSignal.timeout(8000),
     headers: { Authorization: "Bearer " + access_token, "Content-Type": "application/json" },
-    body: JSON.stringify({ message: { subject, body: { contentType: "Text", content }, toRecipients: [{ emailAddress: { address: to } }] } })
+    body: JSON.stringify({ message: { subject, body: { contentType: "HTML", content }, toRecipients: [{ emailAddress: { address: to } }] } })
   });
   if (!sent.ok) {
     const { error } = await sent.json().catch(() => ({}));
