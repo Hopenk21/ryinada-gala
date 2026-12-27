@@ -9,6 +9,14 @@ revoke all on function public.canonical_email(text) from public, anon, authentic
 create unique index if not exists applications_one_per_email on public.applications (public.canonical_email(email));
 create unique index if not exists applications_one_per_whatsapp on public.applications (whatsapp);
 
+create or replace function public.person_key(p_first text, p_surname text, p_age text, p_institution text) returns text
+language sql immutable set search_path = '' as $$
+  select least(f, s) || '|' || greatest(f, s) || '|' || p_age || '|' || regexp_replace(lower(p_institution), '[^[:alnum:]]', '', 'g')
+  from (select regexp_replace(lower(p_first), '[^[:alpha:]]', '', 'g') as f, regexp_replace(lower(p_surname), '[^[:alpha:]]', '', 'g') as s) n
+$$;
+revoke all on function public.person_key(text, text, text, text) from public, anon, authenticated;
+create unique index if not exists applications_one_per_person on public.applications (public.person_key(first_name, surname, age_bracket, institution));
+
 -- Returns 'DUPLICATE' (not an error) so the attempt still counts towards the rate limit.
 create or replace function public.submit_application(p_first_name text, p_surname text, p_gender text, p_age_bracket text, p_qualification text, p_institution text, p_employment text, p_industry text, p_whatsapp text, p_email text, p_consent boolean, p_website text default ''::text)
 returns text language plpgsql security definer set search_path = '' as $function$
@@ -27,7 +35,8 @@ begin
   insert into public.submission_log (ip_hash) values (v_ip);
 
   if exists (select 1 from public.applications
-             where whatsapp = p_whatsapp or public.canonical_email(email) = public.canonical_email(p_email)) then
+             where whatsapp = p_whatsapp or public.canonical_email(email) = public.canonical_email(p_email)
+                or public.person_key(first_name, surname, age_bracket, institution) = public.person_key(p_first_name, p_surname, p_age_bracket, p_institution)) then
     return 'DUPLICATE';
   end if;
 
