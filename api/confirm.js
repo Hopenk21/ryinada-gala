@@ -31,20 +31,13 @@ module.exports = async (req, res) => {
     await sendMail({ tenant: MS_TENANT_ID, id: MS_CLIENT_ID, secret: MS_CLIENT_SECRET, from: MAIL_FROM }, to,
 `Acknowledgement of Application – RYINADA Black Tie Gala Dinner (Ref. ${ref})`,
       [`Dear${name || " Applicant"},`,
-        "RE: ACKNOWLEDGEMENT OF APPLICATION – RYINADA BLACK TIE GALA DINNER",
         "Thank you for submitting your application to attend the RYINADA Black Tie Gala Dinner, scheduled to take place on Tuesday, 28 December 2027.",
-        "We are pleased to acknowledge receipt of your application. Your details have been successfully recorded in our application register.",
-        "For reference and future correspondence, kindly take note of your application details:",
-        ["* Event: RYINADA Black Tie Gala Dinner",
-          `* Applicant: ${name.trim() || "Applicant"}`,
-          "* Event Date: Tuesday, 28 December 2027",
-          `* Application Reference: ${ref}`,
-          "* Application Status: Received – Pending Selection Review"].join("\n"),
+        `We are pleased to acknowledge receipt of your application, which is now pending selection review (Application reference: ${ref}).`,
         "Please be advised that attendance is subject to venue capacity and the outcome of the selection process. All applications will be reviewed by the designated selection panel, and successful applicants will be notified via email.",
-        "Important Notice: This acknowledgement confirms receipt of your application only and does not constitute an admission ticket or guarantee of attendance.",
+        "Important notice: This acknowledgement confirms receipt of your application only and does not constitute an admission ticket or guarantee of attendance.",
         "Should you require any further information or assistance, please contact the organising team at galadinner@ryinadarural.co.za, quoting your application reference number.",
         "Thank you for your interest in the RYINADA Black Tie Gala Dinner. We appreciate your application and look forward to communicating the outcome of the selection process.",
-        "Yours sincerely,\nThe Gala Dinner Organising Committee\nRYINADA\nEmail: galadinner@ryinadarural.co.za"
+        "Yours sincerely,\nThe Gala Dinner Organising Committee, RYINADA"
       ].join("\n\n"));
     return reply(200, true);
   } catch (err) {
