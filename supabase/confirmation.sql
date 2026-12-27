@@ -13,3 +13,24 @@ $$;
 revoke all on function public.claim_confirmation(text, text) from public;
 grant execute on function public.claim_confirmation(text, text) to anon;
 notify pgrst, 'reload schema';
+
+-- Reference = RYG-<application date, South African time>-<applicant number>.
+create table if not exists public.ref_counter (id boolean primary key default true check (id), last int not null);
+alter table public.ref_counter enable row level security;
+revoke all on public.ref_counter from anon, authenticated;
+insert into public.ref_counter (last) select count(*) from public.applications on conflict (id) do nothing;
+
+create or replace function public.set_application_ref() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare n int;
+begin
+  -- A repeat submission is not stored again, so it must not use up a number.
+  if exists (select 1 from public.applications where email = new.email and whatsapp = new.whatsapp) then return new; end if;
+  update public.ref_counter set last = last + 1 where id returning last into n;
+  new.ref := 'RYG-' || to_char(new.created_at at time zone 'Africa/Johannesburg', 'YYYYMMDD') || '-' || to_char(n, 'FM000000' );
+  new.ref := regexp_replace(new.ref, '-00(\d{4})$', '-\1');
+  return new;
+end $$;
+revoke all on function public.set_application_ref() from public, anon, authenticated;
+drop trigger if exists set_application_ref on public.applications;
+create trigger set_application_ref before insert on public.applications for each row execute function public.set_application_ref();
