@@ -29,8 +29,23 @@ module.exports = async (req, res) => {
     // The name is typed by the public, so leave it out if it is anything but a name.
     const name = /^[\p{L}\p{M} '’-]{1,60}$/u.test(firstName) ? " " + firstName : "";
     await sendMail({ tenant: MS_TENANT_ID, id: MS_CLIENT_ID, secret: MS_CLIENT_SECRET, from: MAIL_FROM }, to,
-`RYINADA Black Tie Gala Dinner: Application Received (Ref. ${ref})`,
-      `Dear${name || " Applicant"},\n\nThank you for your application to attend the RYINADA Black Tie Gala Dinner on Tuesday, 28 December 2027.\n\nWe are pleased to confirm that your application has been received and recorded.\n\nYour reference number is ${ref}. Please retain it for future correspondence.\n\nAs seating is limited by the capacity of the venue, all applications will be considered by our selection panel. The outcome of your application will be communicated to you by email in due course.\n\nPlease note that this email does not serve as an admission ticket.\n\nShould you have any enquiries, please contact us at galadinner@ryinadarural.co.za.\n\nKind regards,\nRYINADA`);
+`Acknowledgement of Application – RYINADA Black Tie Gala Dinner (Ref. ${ref})`,
+      [`Dear${name || " Applicant"},`,
+        "RE: ACKNOWLEDGEMENT OF APPLICATION – RYINADA BLACK TIE GALA DINNER",
+        "Thank you for submitting your application to attend the RYINADA Black Tie Gala Dinner, scheduled to take place on Tuesday, 28 December 2027.",
+        "We are pleased to acknowledge receipt of your application. Your details have been successfully recorded in our application register.",
+        "For reference and future correspondence, kindly take note of your application details:",
+        ["* Event: RYINADA Black Tie Gala Dinner",
+          `* Applicant: ${name.trim() || "Applicant"}`,
+          "* Event Date: Tuesday, 28 December 2027",
+          `* Application Reference: ${ref}`,
+          "* Application Status: Received – Pending Selection Review"].join("\n"),
+        "Please be advised that attendance is subject to venue capacity and the outcome of the selection process. All applications will be reviewed by the designated selection panel, and successful applicants will be notified via email.",
+        "Important Notice: This acknowledgement confirms receipt of your application only and does not constitute an admission ticket or guarantee of attendance.",
+        "Should you require any further information or assistance, please contact the organising team at galadinner@ryinadarural.co.za, quoting your application reference number.",
+        "Thank you for your interest in the RYINADA Black Tie Gala Dinner. We appreciate your application and look forward to communicating the outcome of the selection process.",
+        "Yours sincerely,\nThe Gala Dinner Organising Committee\nRYINADA\nEmail: galadinner@ryinadarural.co.za"
+      ].join("\n\n"));
     return reply(200, true);
   } catch (err) {
     console.error("confirmation failed:", err.code || err.message);
