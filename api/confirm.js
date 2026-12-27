@@ -36,8 +36,7 @@ module.exports = async (req, res) => {
         "Please be advised that attendance is subject to venue capacity and the outcome of the selection process. All applications will be reviewed by the designated selection panel, and successful applicants will be notified via email.",
         '<strong style="color:#c00000">Important notice:</strong> This acknowledgement confirms receipt of your application only and does not constitute an admission ticket or guarantee of attendance.',
         "Should you require any further information or assistance, please contact the organising team at galadinner@ryinadarural.co.za, quoting your application reference number.",
-        "Thank you for your interest in the RYINADA Black Tie Gala Dinner. We appreciate your application and look forward to communicating the outcome of the selection process.",
-        "Yours sincerely,\nThe Gala Dinner Organising Committee, RYINADA"
+        "Thank you for your interest in the RYINADA Black Tie Gala Dinner. We appreciate your application and look forward to communicating the outcome of the selection process."
       ].map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`).join(""));
     return reply(200, true);
   } catch (err) {
