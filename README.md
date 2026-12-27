@@ -38,5 +38,5 @@ Do not add a `brevo_api_key` in Supabase Vault, or applicants could get two emai
 - Not included: CAPTCHA. Add one if you see spam.
 
 ## Privacy (POPIA)
-The form promises deletion within 3 months after the event. Do it, or change the wording in `index.html`.
+POPIA still requires applicant data to be deleted once it is no longer needed, although the form states no period.
 Keep exported files private; do not forward them on WhatsApp groups.
