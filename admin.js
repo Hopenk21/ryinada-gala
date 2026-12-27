@@ -96,6 +96,7 @@ $("login").addEventListener("submit", async e => {
     const status = await api("/rest/v1/rpc/admin_status", { method: "POST", body: "{}" });
     if (status === "none") return signOut("This account is not an organiser.");
     form.reset(); form.hidden = true; touch();
+    try { localStorage.setItem("organiser", "1"); } catch {} // shows the sign-in link on this browser
     if (status === "change") { $("newpw").hidden = false; return; }
     $("dash").hidden = false; await load();
   } catch (err) { signOut("Sign in failed. Check your email and password."); }

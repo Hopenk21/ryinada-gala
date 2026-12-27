@@ -16,6 +16,7 @@
       <h1>Black Tie Gala Dinner</h1>
       <p class="lead">A red carpet evening for young professionals, entrepreneurs and graduates.</p>
     </header>
+    <div class="countdown" id="countdown" role="timer" aria-label="Time left until the gala"></div>
     <a class="jump" href="#apply">Apply to attend</a>
     <dl class="event">
       <div><dt>Date</dt><dd>Tuesday, 28 December 2027</dd></div>
@@ -23,13 +24,15 @@
       <div><dt>Venue</dt><dd>Ramotshinyadi Hall, Ward 3, Greater Tzaneen</dd></div>
       <div><dt>Dress code</dt><dd>Black tie</dd></div>
     </dl>
-    <img src="poster.jpg" width="714" height="1280" alt="RYINADA Red Carpet and Black Tie Gala Dinner poster. Attendance by invitation only.">
-    <p class="foot">Let’s build a stronger, more connected Ward 3 community together<a class="staff" href="admin.html" rel="nofollow" tabindex="-1" aria-label="Organiser sign in">.</a></p>
+    <div class="poster"><img src="poster.jpg" width="714" height="1280" alt="RYINADA Red Carpet and Black Tie Gala Dinner poster. Attendance by invitation only."></div>
+    <p class="foot">Let’s build a stronger, more connected Ward 3 community together.</p>
+    <a class="staff" id="staff" href="admin.html" rel="nofollow" hidden>Organiser sign in</a>
   </div>
   <section class="sheet" id="apply">
 
     <form id="form">
       <h2>Apply to attend</h2>
+      <div class="progress" aria-hidden="true"><i id="fill"></i></div><p class="pct" id="pct"></p>
       <p class="note">Attendance is by invitation only, so applying does not guarantee a seat. Please fill in every field.</p>
       <fieldset class="grid"><legend>About you</legend>
         <label>Name<input name="first_name" required maxlength="60" autocomplete="given-name"></label>
@@ -60,5 +63,6 @@
 <script src="config.js"></script>
 <script src="options.js"></script>
 <script src="apply.js"></script>
+<script src="fx.js"></script>
 </body>
 </html>
