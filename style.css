@@ -78,3 +78,5 @@ legend{width:100%;padding:0 0 8px;margin-bottom:16px;border-bottom:1px solid var
   .foot{order:6;margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.foot .staff{color:inherit;text-decoration:none;cursor:default;padding:12px;margin:-12px}
