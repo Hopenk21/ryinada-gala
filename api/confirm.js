@@ -29,8 +29,8 @@ module.exports = async (req, res) => {
     // The name is typed by the public, so leave it out if it is anything but a name.
     const name = /^[\p{L}\p{M} '’-]{1,60}$/u.test(firstName) ? " " + firstName : "";
     await sendMail({ tenant: MS_TENANT_ID, id: MS_CLIENT_ID, secret: MS_CLIENT_SECRET, from: MAIL_FROM }, to,
-      `Your RYINADA Gala application: ${ref}`,
-      `Hello${name},\n\nThank you for applying to attend the RYINADA Black Tie Gala Dinner on Tuesday, 28 December 2027.\n\nYour reference number is ${ref}. Please keep it safe.\n\nThis email confirms that your application has been submitted and recorded. Please note that seats are limited due to the capacity of the venue. Once the selection panel has considered the applications, we will let you know by email, in due course, whether or not you have been accepted to attend the event.\n\nThis email is not an admission ticket. If you have any enquiries, contact galadinner@ryinadarural.co.za.\n\nKind regards,\nRYINADA`);
+`RYINADA Black Tie Gala Dinner: Application Received (Ref. ${ref})`,
+      `Dear${name || " Applicant"},\n\nThank you for your application to attend the RYINADA Black Tie Gala Dinner on Tuesday, 28 December 2027.\n\nWe are pleased to confirm that your application has been received and recorded.\n\nYour reference number is ${ref}. Please retain it for future correspondence.\n\nAs seating is limited by the capacity of the venue, all applications will be considered by our selection panel. The outcome of your application will be communicated to you by email in due course.\n\nPlease note that this email does not serve as an admission ticket.\n\nShould you have any enquiries, please contact us at galadinner@ryinadarural.co.za.\n\nKind regards,\nRYINADA`);
     return reply(200, true);
   } catch (err) {
     console.error("confirmation failed:", err.code || err.message);
