@@ -38,6 +38,7 @@ form.addEventListener("submit", async e => {
       throw new Error(err.code === "P0001" ? err.message : "");
     }
     const ref = await res.json().catch(() => null);
+    if (ref === "DUPLICATE") throw new Error("You have already applied with this email address or WhatsApp number. Please check your email for your reference number, or contact galadinner@ryinadarural.co.za.");
     document.getElementById("ref").textContent = ref || "";
     document.getElementById("refLine").hidden = !ref;
     form.hidden = true;
