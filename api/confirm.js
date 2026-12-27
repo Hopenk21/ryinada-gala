@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
     const name = /^[\p{L}\p{M} '’-]{1,60}$/u.test(firstName) ? " " + firstName : "";
     await sendMail({ tenant: MS_TENANT_ID, id: MS_CLIENT_ID, secret: MS_CLIENT_SECRET, from: MAIL_FROM }, to,
       `Your RYINADA Gala application: ${ref}`,
-      `Hello${name},\n\nThank you for applying to attend the RYINADA Black Tie Gala Dinner on Tuesday, 28 December 2027.\n\nYour reference number is ${ref}. Please keep it safe.\n\nThis is not an admission ticket. Attendance is by invitation only, and formal invitations will follow.\n\nRYINADA`);
+      `Hello${name},\n\nThank you for applying to attend the RYINADA Black Tie Gala Dinner on Tuesday, 28 December 2027.\n\nYour reference number is ${ref}. Please keep it safe.\n\nThis email confirms that your application has been successfully submitted and recorded. Once a final decision has been made, we will let you know whether or not you have been selected.\n\nPlease note that this is not an admission ticket, as attendance is by invitation only.\n\nKind regards,\nRYINADA`);
     return reply(200, true);
   } catch (err) {
     console.error("confirmation failed:", err.code || err.message);
