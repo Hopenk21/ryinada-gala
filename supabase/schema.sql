@@ -16,7 +16,7 @@ create table if not exists public.applications (
 );
 -- Added later, so existing databases get it too (older rows stay empty).
 alter table public.applications add column if not exists industry text
-  check (industry in ('Agriculture and agro-processing','Arts, media and entertainment','Construction and property','Education and training','Energy and utilities','Engineering','Financial services and accounting','Government and public service','Health and social services','Information technology','Legal','Manufacturing','Mining','Non-profit and community work','Retail and wholesale','Tourism and hospitality','Transport and logistics','Other'));
+  check (industry in ('Agriculture and agro-processing','Arts, media and entertainment','Construction and property','Education and training','Energy and utilities','Engineering','Financial services and accounting','Government and public service','Health and social services','Information technology','Legal','Legislature','Local government','Manufacturing','Mining','Non-profit and community work','Parliamentarian','Retail and wholesale','Tourism and hospitality','Transport and logistics','Other'));
 create table if not exists public.admins (user_id uuid primary key references auth.users(id) on delete cascade);
 -- Used for rate limiting. Stores a hash, never the raw IP address.
 create table if not exists public.submission_log (ip_hash text not null, at timestamptz not null default now());
